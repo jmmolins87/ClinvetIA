@@ -10,16 +10,20 @@ export async function recordAdminAudit(params: {
   targetId: string
   metadata?: Record<string, unknown>
 }) {
-  await dbConnect()
-  await AdminAudit.create({
-    adminId: params.adminId ?? null,
-    actorType: params.actorType ?? (params.adminId ? "admin" : "system"),
-    actorLabel: params.actorLabel ?? null,
-    action: params.action,
-    targetType: params.targetType,
-    targetId: params.targetId,
-    metadata: params.metadata ?? {},
-  })
+  try {
+    await dbConnect()
+    await AdminAudit.create({
+      adminId: params.adminId ?? null,
+      actorType: params.actorType ?? (params.adminId ? "admin" : "system"),
+      actorLabel: params.actorLabel ?? null,
+      action: params.action,
+      targetType: params.targetType,
+      targetId: params.targetId,
+      metadata: params.metadata ?? {},
+    })
+  } catch (error) {
+    console.error("recordAdminAudit failed", error instanceof Error ? error.message : error)
+  }
 }
 
 export async function recordLatestMailboxObservation(params: {
