@@ -87,15 +87,18 @@ describe("POST /api/contact", () => {
   })
 
   it("sends an ICS with the booked date and the persisted Meet link", async () => {
-    const bookingDate = new Date("2026-04-15T00:00:00.000Z")
+    const bookingDate = new Date()
+    bookingDate.setUTCDate(bookingDate.getUTCDate() + 7)
+    bookingDate.setUTCHours(0, 0, 0, 0)
+    const bookingDay = bookingDate.toISOString().slice(0, 10).replaceAll("-", "")
     mockBookingFindById.mockResolvedValue({
       _id: { toString: () => "booking-123" },
       accessToken: "secret-token",
       date: bookingDate,
       time: "10:30",
       duration: 45,
-      demoExpiresAt: new Date("2026-04-15T11:15:00.000Z"),
-      formExpiresAt: new Date("2026-04-15T09:00:00.000Z"),
+      demoExpiresAt: new Date(bookingDate.getTime() + 11 * 60 * 60 * 1000 + 15 * 60 * 1000),
+      formExpiresAt: new Date(bookingDate.getTime() + 9 * 60 * 60 * 1000),
     })
 
     const { POST } = await import("@/app/api/contact/route")
@@ -124,8 +127,8 @@ describe("POST /api/contact", () => {
     const icsBase64 = firstEmailPayload.attachments[0].content
     const ics = Buffer.from(icsBase64, "base64").toString("utf8")
 
-    expect(ics).toContain("DTSTART;TZID=Europe/Madrid:20260415T103000")
-    expect(ics).toContain("DTEND;TZID=Europe/Madrid:20260415T111500")
+    expect(ics).toContain(`DTSTART;TZID=Europe/Madrid:${bookingDay}T103000`)
+    expect(ics).toContain(`DTEND;TZID=Europe/Madrid:${bookingDay}T111500`)
     expect(ics).toContain("URL:https://meet.google.com/test-shared-link")
     expect(ics).toContain("LOCATION:https://meet.google.com/test-shared-link")
 
