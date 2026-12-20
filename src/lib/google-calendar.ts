@@ -23,7 +23,24 @@ type GoogleCalendarBookingParams = {
 }
 
 export function readGoogleCalendarConfig(): GoogleCalendarConfig | null {
-  return null
+  const calendarId = process.env.GOOGLE_CALENDAR_ID?.trim()
+  const clientEmail = process.env.GOOGLE_CALENDAR_CLIENT_EMAIL?.trim()
+  const privateKey = process.env.GOOGLE_CALENDAR_PRIVATE_KEY?.trim().replace(/\\n/g, "\n")
+
+  if (!calendarId || !clientEmail || !privateKey) {
+    return null
+  }
+
+  const impersonatedUser = process.env.GOOGLE_CALENDAR_IMPERSONATED_USER?.trim()
+  const timeZone = process.env.GOOGLE_CALENDAR_TIMEZONE?.trim() || "Europe/Madrid"
+
+  return {
+    calendarId,
+    clientEmail,
+    privateKey,
+    ...(impersonatedUser ? { impersonatedUser } : {}),
+    timeZone,
+  }
 }
 
 export async function syncBookingToGoogleCalendar(params: GoogleCalendarBookingParams): Promise<GoogleCalendarSyncResult | null> {
