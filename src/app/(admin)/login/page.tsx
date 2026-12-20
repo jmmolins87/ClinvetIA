@@ -20,6 +20,7 @@ export default function AdminLoginPage() {
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isResetting, setIsResetting] = useState(false)
 
   useEffect(() => {
     if (searchParams.get("notice") !== "reset-requested") return
@@ -38,6 +39,34 @@ export default function AdminLoginPage() {
       description: "La contraseña se ha actualizado. Ya puedes iniciar sesión con la nueva contraseña.",
     })
   }, [searchParams, toast])
+
+  const handleForgotPassword = async () => {
+    setError(null)
+    if (!email.trim()) {
+      setError("Escribe tu email y pulsa «He olvidado mi contraseña».")
+      return
+    }
+    setIsResetting(true)
+    try {
+      const recaptchaToken = await getRecaptchaToken("password_reset")
+      const res = await fetch("/api/admin/auth/forgot-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim(), recaptchaToken }),
+      })
+      const data = await res.json().catch(() => null)
+      if (!res.ok) throw new Error(data?.error || "No se pudo solicitar el restablecimiento")
+      toast({
+        variant: "success",
+        title: "Revisa tu correo",
+        description: data?.message || "Si existe una cuenta activa con ese email, recibirás un correo para restablecer la contraseña.",
+      })
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "No se pudo solicitar el restablecimiento")
+    } finally {
+      setIsResetting(false)
+    }
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -122,16 +151,13 @@ export default function AdminLoginPage() {
             </div>
             <div className="flex justify-end">
               <Button
-                asChild
                 type="button"
                 variant="link"
                 className="h-auto px-0 text-xs text-primary"
+                onClick={handleForgotPassword}
+                disabled={isResetting}
               >
-                <a
-                  href={`/api/admin/auth/forgot-password${email.trim() ? `?email=${encodeURIComponent(email.trim())}` : ""}`}
-                >
-                  He olvidado mi contraseña
-                </a>
+                {isResetting ? "Enviando..." : "He olvidado mi contraseña"}
               </Button>
             </div>
           </div>

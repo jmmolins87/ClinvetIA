@@ -64,6 +64,7 @@ export async function POST(req: Request) {
       action: "contact_submit",
       minScore: 0.45,
       ip,
+      userAgent: req.headers.get("user-agent"),
     })
     if (!recaptcha.ok) {
       return NextResponse.json({ error: recaptcha.reason || "reCAPTCHA validation failed" }, { status: 400 })

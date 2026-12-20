@@ -5,7 +5,7 @@ import { User } from "@/models/User"
 import { verifyPassword } from "@/lib/auth"
 import { createAdminSession, getAdminCookieName } from "@/lib/admin-auth"
 import { type AdminRole } from "@/lib/admin-roles"
-import { verifyRecaptchaToken } from "@/lib/recaptcha-server"
+import { annotateRecaptchaAssessment, verifyRecaptchaToken } from "@/lib/recaptcha-server"
 import { recordAdminAudit } from "@/lib/admin-audit"
 
 interface LoginUser {
@@ -33,6 +33,7 @@ export async function POST(req: Request) {
       action: "admin_login",
       minScore: 0.5,
       ip,
+      userAgent: req.headers.get("user-agent"),
     })
     if (!recaptcha.ok) {
       await recordAdminAudit({
@@ -75,6 +76,10 @@ export async function POST(req: Request) {
     }
 
     if (!verifyPassword(parsed.password, user.passwordHash)) {
+      await annotateRecaptchaAssessment({
+        assessmentName: recaptcha.assessmentName,
+        reasons: ["INCORRECT_PASSWORD"],
+      })
       await recordAdminAudit({
         adminId: String(user._id),
         actorLabel: user.email,
@@ -108,6 +113,12 @@ export async function POST(req: Request) {
       path: "/",
     })
 
+    await annotateRecaptchaAssessment({
+      assessmentName: recaptcha.assessmentName,
+      annotation: "LEGITIMATE",
+      reasons: ["CORRECT_PASSWORD"],
+    })
+
     await recordAdminAudit({
       adminId: userId,
       actorLabel: user.email,
@@ -122,6 +133,7 @@ export async function POST(req: Request) {
     if (error instanceof z.ZodError) {
       return NextResponse.json({ error: "Invalid payload", details: error.flatten() }, { status: 400 })
     }
+    console.error("admin login failed", error instanceof Error ? error.message : error)
     return NextResponse.json({ error: "Server error" }, { status: 500 })
   }
 }

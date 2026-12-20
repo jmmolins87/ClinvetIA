@@ -27,7 +27,7 @@ export async function dbConnect() {
   }
 
   if (!global.mongooseCache.promise) {
-    global.mongooseCache.promise = mongoose.connect(MONGODB_URI).catch((error) => {
+    global.mongooseCache.promise = mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 8000, connectTimeoutMS: 8000 }).catch((error) => {
       global.mongooseCache = { conn: null, promise: null }
       throw error
     })
