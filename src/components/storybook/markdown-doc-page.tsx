@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Markdown } from "@storybook/blocks"
+import { Markdown } from "@storybook/addon-docs/blocks"
 
 export interface MarkdownDocPageProps {
   content: string

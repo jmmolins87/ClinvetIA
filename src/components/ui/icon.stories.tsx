@@ -26,9 +26,9 @@ import {
   EyeOff,
   Euro,
   TrendingUp,
-  Instagram,
 } from "lucide-react"
 import { Icon, type IconProps } from "@/components/ui/icon"
+import { InstagramIcon as Instagram } from "@/components/ui/brand-icons"
 
 const meta = {
   title: "Design System/Icon",

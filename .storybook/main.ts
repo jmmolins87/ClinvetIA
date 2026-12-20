@@ -1,4 +1,7 @@
 import path from "path";
+import { fileURLToPath } from "url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 import type { StorybookConfig } from "@storybook/react-vite";
 import tailwindcss from "@tailwindcss/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
@@ -14,8 +17,7 @@ const config: StorybookConfig = {
   // ── Addons ─────────────────────────────────────────────────────────────────
   addons: [
     "@storybook/addon-links",
-    "@storybook/addon-essentials",   // docs, controls, actions, viewport, backgrounds, toolbars
-    "@storybook/addon-interactions", // play functions & testing
+    "@storybook/addon-docs", // docs (controls, actions, viewport, backgrounds e interactions están en el core desde SB9)
     "@storybook/addon-a11y",
   ],
 

@@ -56,7 +56,7 @@ export function DatePicker({
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0" align="end">
-        <Calendar mode="range" selected={value} onSelect={onChange} numberOfMonths={1} initialFocus />
+        <Calendar mode="range" selected={value} onSelect={onChange} numberOfMonths={1} autoFocus />
       </PopoverContent>
     </Popover>
   )

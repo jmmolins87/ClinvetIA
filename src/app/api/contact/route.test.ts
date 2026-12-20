@@ -71,7 +71,7 @@ describe("POST /api/contact", () => {
   beforeEach(() => {
     vi.resetModules()
     vi.clearAllMocks()
-    process.env.NODE_ENV = "test"
+    vi.stubEnv("NODE_ENV", "test")
     process.env.BREVO_REPLY_TO = "info@clinvetia.com"
     mockDbConnect.mockResolvedValue(undefined)
     mockVerifyRecaptchaToken.mockResolvedValue({ ok: true, score: 1 })

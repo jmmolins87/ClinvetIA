@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Instagram } from "lucide-react"
+import { InstagramIcon } from "@/components/ui/brand-icons"
 import { cn } from "@/lib/utils"
 import { BrandName } from "@/components/ui/brand-name"
 import { Icon } from "@/components/ui/icon"
@@ -98,7 +98,7 @@ function FooterLogo() {
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded",
             )}
           >
-            <Icon icon={Instagram} size="sm" className="text-current" />
+            <Icon icon={InstagramIcon} size="sm" className="text-current" />
             {label}
           </a>
         ))}
