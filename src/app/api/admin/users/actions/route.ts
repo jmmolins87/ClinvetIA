@@ -40,6 +40,9 @@ export async function GET(req: Request) {
   if (!auth.ok) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   }
+  if (auth.data.admin.role === "demo") {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 })
+  }
 
   await dbConnect()
   const actorRole = auth.data.admin.role as AdminRole
@@ -91,6 +94,9 @@ export async function POST(req: Request) {
   const auth = await requireAdmin(req)
   if (!auth.ok) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+  }
+  if (auth.data.admin.role === "demo") {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 })
   }
 
   try {

@@ -19,17 +19,18 @@ export function isSuperAdmin(role: AdminRole) {
 }
 
 export function hasSuperadminPermissions(role: AdminRole) {
-  return role === "superadmin" || role === "demo"
+  return role === "superadmin"
 }
 
 export function canManageRole(actorRole: AdminRole, targetRole: AdminRole) {
+  if (actorRole === "demo") return false
   if (hasSuperadminPermissions(actorRole)) return true
   if (targetRole === "superadmin" || targetRole === "demo") return false
   return roleRank[actorRole] >= roleRank[targetRole]
 }
 
 export function allowedCreatableRoles(actorRole: AdminRole): AdminRole[] {
-  if (actorRole === "worker") return []
+  if (actorRole === "worker" || actorRole === "demo") return []
   if (hasSuperadminPermissions(actorRole)) return ADMIN_ROLES.filter((role) => role !== "demo")
   return ADMIN_ROLES.filter((role) => role !== "superadmin" && role !== "demo" && canManageRole(actorRole, role))
 }

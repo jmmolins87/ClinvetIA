@@ -19,6 +19,9 @@ export async function PATCH(
   if (!auth.ok) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   }
+  if (auth.data.admin.role === "demo") {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 })
+  }
 
   try {
     const { id } = await params
