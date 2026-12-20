@@ -72,7 +72,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const isDashboard = pathname === "/admin/dashboard"
   const editableRoles = useMemo(() => (admin ? allowedCreatableRoles(admin.role) : []), [admin])
   const navItems = useMemo(() => {
-    const items = [...baseNavItems]
+    const items = baseNavItems.filter((item) => admin?.role !== "demo" || item.href !== "/admin/users")
     if (admin?.role === "demo") {
       items.push({ href: "/admin/demo-playbook", label: "Presentación", icon: Sparkles })
     }

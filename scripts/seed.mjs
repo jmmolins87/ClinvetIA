@@ -7,9 +7,13 @@ if (!uri) {
   process.exit(1)
 }
 
-const demoPassword = process.env.SEED_DEMO_PASSWORD || "Demo1234!"
-const adminPassword = process.env.SEED_SUPERADMIN_PASSWORD || "Admin1234!"
+const demoPassword = process.env.SEED_DEMO_PASSWORD
+const adminPassword = process.env.SEED_SUPERADMIN_PASSWORD
 const adminEmail = process.env.SEED_SUPERADMIN_EMAIL || "info@clinvetia.com"
+if (!demoPassword || !adminPassword) {
+  console.error("SEED_DEMO_PASSWORD and SEED_SUPERADMIN_PASSWORD must be set; there are no default passwords")
+  process.exit(1)
+}
 
 function hashPassword(password) {
   const salt = randomBytes(16).toString("hex")
