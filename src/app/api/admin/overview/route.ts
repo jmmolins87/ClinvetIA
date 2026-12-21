@@ -265,7 +265,7 @@ export async function GET(req: Request) {
         reservationUrl: buildInternalBookingUrl(String(b._id), b.accessToken),
         conversationSummary: typeof b.conversationSummary === "string" ? b.conversationSummary : "",
         conversationMessages: Array.isArray(b.conversationMessages)
-          ? b.conversationMessages.map((message) => ({
+          ? b.conversationMessages.map((message: { role: string; content: string; timestamp?: Date | string }) => ({
               role: message.role,
               content: message.content,
               timestamp:

@@ -397,14 +397,15 @@ function ContactFormWithROI() {
     loadBooking()
   }, [mounted, bookingId, bookingAccessToken])
 
+  const [now] = useState(() => Date.now())
   const hasSubmittedContact = Boolean(storedBooking?.contactSubmitted || storedBooking?.contact)
   const isExpired = !hasSubmittedContact &&
     !!storedBooking?.formExpiresAt &&
-    new Date(storedBooking.formExpiresAt).getTime() < Date.now()
+    new Date(storedBooking.formExpiresAt).getTime() < now
   const isDemoExpired =
     !hasSubmittedContact &&
     (storedBooking?.status === "expired" ||
-      (!!storedBooking?.demoExpiresAt && new Date(storedBooking.demoExpiresAt).getTime() <= Date.now()))
+      (!!storedBooking?.demoExpiresAt && new Date(storedBooking.demoExpiresAt).getTime() <= now))
 
   useEffect(() => {
     if (!mounted) return

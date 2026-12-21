@@ -401,7 +401,7 @@ export default function AdminMailPage() {
       contact: getMessageContact(messages[0]),
       messages,
     }))
-  }, [data?.messages])
+  }, [data])
   const selectedConversation = useMemo(() => {
     if (!selectedMessage) return []
     const key = getConversationKey(selectedMessage)
@@ -416,7 +416,7 @@ export default function AdminMailPage() {
       .filter((mail) => getConversationKey(mail) === key)
       .slice()
       .sort((a, b) => +new Date(a.createdAt) - +new Date(b.createdAt))
-  }, [conversationMessages, data?.messages, selectedMessage])
+  }, [conversationMessages, data, selectedMessage])
   const activeMailboxEmail = useMemo(() => {
     if (!data) return ""
     const email = mailbox === "shared" ? (data.mailboxes.shared || data.mailboxes.self) : data.mailboxes.self

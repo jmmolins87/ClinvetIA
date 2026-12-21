@@ -341,11 +341,11 @@ export default function AdminCalendarPage() {
     const start = (safeSummaryPage - 1) * summaryPageSize
     return filteredSummaryBookings.slice(start, start + summaryPageSize)
   }, [filteredSummaryBookings, safeSummaryPage])
+  const [now] = useState(() => Date.now())
   const nextUpcomingBookings = useMemo(() => {
-    const now = Date.now()
     return sortBookingsByDateTime(bookings)
       .filter((booking) => new Date(`${bookingDateKey(booking.date)}T${booking.time}:00`).getTime() >= now)
-  }, [bookings])
+  }, [bookings, now])
   const upcomingPageSize = 3
   const totalUpcomingPages = Math.max(1, Math.ceil(nextUpcomingBookings.length / upcomingPageSize))
   const safeUpcomingPage = Math.min(upcomingPage, totalUpcomingPages)

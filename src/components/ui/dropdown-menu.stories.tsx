@@ -10,12 +10,12 @@ import {
   Mail,
   MessageSquare,
   Plus,
-  Github,
   LifeBuoy,
   Keyboard,
   Users,
   Cloud,
 } from "lucide-react"
+import { GithubIcon as Github } from "@/components/ui/brand-icons"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -152,7 +152,7 @@ export const WithGroups: Story = {
 } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
 import { Icon } from "@/components/ui/icon"
-import { Plus, Mail, MessageSquare, Github, LifeBuoy, Keyboard } from "lucide-react"
+import { Plus, Mail, MessageSquare, LifeBuoy, Keyboard } from "lucide-react"
 
 <DropdownMenu>
   <DropdownMenuTrigger asChild>
@@ -381,7 +381,7 @@ export const WithSubmenu: Story = {
 } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
 import { Icon } from "@/components/ui/icon"
-import { Mail, MessageSquare, Users, Cloud, Github } from "lucide-react"
+import { Mail, MessageSquare, Users, Cloud } from "lucide-react"
 
 <DropdownMenu>
   <DropdownMenuTrigger asChild>
