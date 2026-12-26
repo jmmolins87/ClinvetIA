@@ -27,6 +27,18 @@ test("/contacto renders contact flow", async ({ page }) => {
   await expect(page.locator('input[name="nombre"]').first()).toBeVisible({ timeout: 15000 })
 })
 
+test("/admin/estadisticas requires an admin session", async ({ page }) => {
+  await page.goto("/admin/estadisticas")
+  await expect(page).toHaveURL(/\/admin\/login$/, { timeout: 30000 })
+})
+
+test("analytics endpoint ignores visitors without consent", async ({ request }) => {
+  const response = await request.post("/api/analytics", {
+    data: { type: "pageview", path: "/", referrer: null, isVisit: true },
+  })
+  expect(response.status()).toBe(204)
+})
+
 test("/admin/login renders admin access", async ({ page }) => {
   await page.goto("/admin/login")
   await page.waitForLoadState("domcontentloaded")

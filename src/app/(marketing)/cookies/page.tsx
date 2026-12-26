@@ -29,12 +29,16 @@ const sections = [
     content: "Estas son esenciales para que la web funcione. Incluyen la autenticación de sesión, tus preferencias de tema (Light/Dark) y el idioma seleccionado."
   },
   {
-    title: "Cookies de Rendimiento",
-    content: "Utilizamos cookies analíticas anónimas para entender cómo los usuarios interactúan con nuestra plataforma, lo que nos permite optimizar la velocidad y el diseño."
+    title: "Cookies Analíticas (medición propia)",
+    content: "Solo si aceptas la categoría analítica, contamos visitas, páginas vistas y clics en enlaces con un sistema propio de Clinvetia, sin Google Analytics ni ningún otro tercero. Guardamos únicamente totales diarios agregados por página, tipo de clic, origen general (directo, buscadores, redes sociales u otros sitios) y tipo de dispositivo (móvil, tableta o escritorio). No guardamos tu dirección IP, ni identificadores de usuario o de dispositivo, ni el historial de navegación de ninguna persona, y los totales se borran automáticamente a los 400 días. La cookie cookie_analytics solo recuerda tu elección durante 180 días."
+  },
+  {
+    title: "Qué no se mide nunca",
+    content: "Si rechazas las cookies analíticas, si tu navegador envía la señal Do Not Track o Global Privacy Control, o si navegas con una cuenta interna o de demostración de Clinvetia, no se cuenta ninguna visita ni clic. Tampoco se cuentan los robots y rastreadores automáticos."
   },
   {
     title: "Control de Cookies",
-    content: "Puedes configurar tu navegador para bloquear o alertarte sobre estas cookies, pero algunas partes de la web podrían no funcionar correctamente."
+    content: "Puedes aceptar, rechazar o personalizar las categorías en el aviso de cookies y cambiar tu elección borrando las cookies de este sitio en tu navegador, con lo que el aviso volverá a aparecer. También puedes configurar tu navegador para bloquearlas, pero algunas partes de la web podrían no funcionar correctamente."
   }
 ]
 
@@ -45,7 +49,7 @@ export default function CookiesPage() {
       title="Política de Cookies"
       description="Transparencia total sobre la tecnología que utilizamos para que nuestra web funcione."
       sections={sections}
-      lastUpdated="24 de febrero de 2026"
+      lastUpdated="26 de diciembre de 2026"
     />
   )
 }
