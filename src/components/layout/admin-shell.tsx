@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { usePathname, useRouter } from "next/navigation"
-import { CalendarDays, CalendarRange, FileClock, Inbox, LayoutGrid, LogOut, Mail, Menu, Settings, Sparkles, Users, X } from "lucide-react"
+import { BarChart3, CalendarDays, CalendarRange, FileClock, Inbox, LayoutGrid, LogOut, Mail, Menu, Settings, Sparkles, Users, X } from "lucide-react"
 import { GlassCard } from "@/components/ui/GlassCard"
 import { BrandName } from "@/components/ui/brand-name"
 import { Button } from "@/components/ui/button"
@@ -41,6 +41,7 @@ const baseNavItems = [
   { href: "/admin/mail", label: "Correos", icon: Mail },
   { href: "/admin/users", label: "Usuarios", icon: Users },
   { href: "/admin/audit", label: "Auditoría", icon: FileClock },
+  { href: "/admin/estadisticas", label: "Estadísticas", icon: BarChart3 },
 ]
 
 function roleLabel(role?: AdminRole | null) {
@@ -72,7 +73,11 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const isDashboard = pathname === "/admin/dashboard"
   const editableRoles = useMemo(() => (admin ? allowedCreatableRoles(admin.role) : []), [admin])
   const navItems = useMemo(() => {
-    const items = baseNavItems.filter((item) => admin?.role !== "demo" || item.href !== "/admin/users")
+    const items = baseNavItems.filter((item) => {
+      if (admin?.role === "demo" && item.href === "/admin/users") return false
+      if ((admin?.role === "manager" || admin?.role === "worker") && item.href === "/admin/estadisticas") return false
+      return true
+    })
     if (admin?.role === "demo") {
       items.push({ href: "/admin/demo-playbook", label: "Presentación", icon: Sparkles })
     }

@@ -14,6 +14,10 @@ const CookieConsent = dynamic(
   () => import("@/components/marketing/cookie-consent").then((mod) => mod.CookieConsent),
   { ssr: false }
 )
+const AnalyticsTracker = dynamic(
+  () => import("@/components/marketing/analytics-tracker").then((mod) => mod.AnalyticsTracker),
+  { ssr: false }
+)
 const ExitIntentGuard = dynamic(
   () => import("@/components/marketing/exit-intent-guard").then((mod) => mod.ExitIntentGuard),
   { ssr: false }
@@ -25,6 +29,7 @@ export function MarketingOverlays() {
       <GlobalBookingTimer />
       <ChatPortal />
       <CookieConsent />
+      <AnalyticsTracker />
       <ExitIntentGuard />
     </>
   )

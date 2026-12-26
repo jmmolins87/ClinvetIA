@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { Label } from "@/components/ui/label"
 import { GlassCard } from "@/components/ui/GlassCard"
+import { ANALYTICS_CONSENT_EVENT } from "@/lib/analytics"
 import { cn } from "@/lib/utils"
 
 type ConsentState = {
@@ -44,6 +45,7 @@ export function CookieConsent() {
     setCookie("cookie_analytics", next.analytics ? "1" : "0")
     setCookie("cookie_marketing", next.marketing ? "1" : "0")
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ scope, ...next }))
+    window.dispatchEvent(new Event(ANALYTICS_CONSENT_EVENT))
     setOpen(false)
     setMode("intro")
   }
@@ -70,7 +72,7 @@ export function CookieConsent() {
         <DialogHeader className="space-y-3">
           <DialogTitle>Preferencias de cookies</DialogTitle>
           <DialogDescription className="text-base">
-            Usamos cookies necesarias para el funcionamiento del sitio y opcionales para mejorar tu experiencia.
+            Usamos cookies necesarias para el funcionamiento del sitio y, solo si las aceptas, una medición propia y agregada de visitas y clics, sin terceros ni identificadores.
           </DialogDescription>
         </DialogHeader>
 
@@ -87,7 +89,7 @@ export function CookieConsent() {
               <div className="flex items-center justify-between">
                 <div>
                   <Label className="text-sm font-semibold">Analíticas</Label>
-                  <p className="text-xs text-muted-foreground">Ayudan a mejorar el sitio</p>
+                  <p className="text-xs text-muted-foreground">Medición propia agregada de visitas y clics, sin IP ni identificadores</p>
                 </div>
                 <Switch
                   checked={consent.analytics}
